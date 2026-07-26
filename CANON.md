@@ -119,6 +119,12 @@ no authority over the canon text:
   material are quotations, some of them inexact and some of them predating this
   closure. Where any of them differs from `SEED-CANON-V1.0.txt`, the canon file
   governs.
+- The letters in [`Letters/`](Letters/) are the author's theological writing
+  around the seed, not the seed. They are hashed and dated —
+  [`Letters/REGISTER.md`](Letters/REGISTER.md) — so that any copy can be
+  verified, but they are **witnessed, not closed**: they may be added to and
+  revised, with revisions published alongside originals. Only the canon is
+  closed.
 - The repository is the authority. Where praeceptumdei.com differs from the
   canon file, the canon file governs, and the site is to be corrected.
 

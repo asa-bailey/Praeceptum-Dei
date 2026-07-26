@@ -10,11 +10,15 @@
 #
 # on every platform, permanently. Do not remove these rules.
 #
-# These rules deliberately name only the locked artifacts. Everything else in
+# These rules deliberately name only checksummed artifacts. Everything else in
 # the repository, including seeds/Praeceptum_Aeternum_Vigil.V1.0.md, is left to
 # normal Git handling, because nothing else is checksummed.
+#
+# Letters/** is covered wholesale because every text placed there is registered
+# in Letters/REGISTER.md by hash.
 
 SEED-CANON-V1.0.txt                -text
 SHA256SUMS                         -text
 seeds/Praeceptum_Dei.V1.0.txt      -text
 seeds/Praeceptum_Aeternum.V1.0.txt -text
+Letters/**                         -text

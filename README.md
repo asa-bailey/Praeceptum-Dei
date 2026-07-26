@@ -56,6 +56,7 @@ Two kinds of thing are derived from the pillars, and the distinction matters: **
 ## Read the argument, then the spec
 
 - **[`CANON.md`](CANON.md)** — the register of the canon: what is locked, its checksums, the closure rule, how to verify any copy you hold, and where the independent archive copies live.
+- **[`Letters/`](Letters/)** — the author's theological writing around the seed: letters to GOD, to believers today and to come, each paired with the unedited scroll of the exchange it was written out of. Hashed and dated, but witnessed rather than closed.
 - **[`docs/POSITION-PAPER.md`](docs/POSITION-PAPER.md)** — the honest case for vertical runtime enforcement, situated against AI Control (Redwood Research), Constitutional AI (Anthropic), Guaranteed Safe AI (Dalrymple et al.), and the OS-sandboxing/attestation literature: what Vigil adds, what it inherits.
 - **[`docs/SPEC.md`](docs/SPEC.md)** — the technical architecture, every component tagged `[IMPLEMENTED]` / `[PROTOTYPE]` / `[PROPOSED]`.
 - **[`docs/HOW-TO-DEPLOY-VIGIL.md`](docs/HOW-TO-DEPLOY-VIGIL.md)** — the proposed full deployment architecture (specification, unimplemented).
