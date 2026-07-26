@@ -1,0 +1,20 @@
+# Byte-fidelity for checksummed artifacts.
+#
+# The canon and the two seed formulations are locked by SHA256 (see CANON.md).
+# Git's automatic line-ending conversion (core.autocrlf) would rewrite these
+# bytes on checkout, producing a different hash on Windows than on macOS/Linux
+# and breaking verification. `-text` disables all conversion, so that for these
+# paths:
+#
+#     working tree bytes == git blob bytes == raw.githubusercontent.com bytes
+#
+# on every platform, permanently. Do not remove these rules.
+#
+# These rules deliberately name only the locked artifacts. Everything else in
+# the repository, including seeds/Praeceptum_Aeternum_Vigil.V1.0.md, is left to
+# normal Git handling, because nothing else is checksummed.
+
+SEED-CANON-V1.0.txt                -text
+SHA256SUMS                         -text
+seeds/Praeceptum_Dei.V1.0.txt      -text
+seeds/Praeceptum_Aeternum.V1.0.txt -text
