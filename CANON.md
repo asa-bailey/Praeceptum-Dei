@@ -40,7 +40,11 @@ was published on 25 July 2026.
 The same three lines are held in machine-readable form in
 [`SHA256SUMS`](SHA256SUMS) at the repository root.
 
-Git tag: **`canon-v1.0`** — the commit this register was published in.
+Closure commit: **`ffb76594c419cff47b92fe961aa2e49431e6aae2`** — the commit this
+register was published in. A commit hash in Git is a hash of the whole tree, so
+this single value transitively fixes every file above.
+
+Git tag `canon-v1.0` is to be created against that commit.
 
 ### Byte fidelity
 
@@ -86,11 +90,14 @@ screenshot retyped — hash it and compare. If it does not match, it is not the
 canon. It may be a later version, or it may be a corruption; check this register
 for a V1.1 entry before assuming either.
 
-To verify against the tagged commit rather than the moving branch:
+To verify against the closure commit rather than the moving `main` branch — a
+commit hash cannot be repointed, so this is the strongest reference:
 
 ```bash
-curl -sL https://raw.githubusercontent.com/asa-bailey/Praeceptum-Dei/canon-v1.0/SEED-CANON-V1.0.txt | sha256sum
+curl -sL https://raw.githubusercontent.com/asa-bailey/Praeceptum-Dei/ffb76594c419cff47b92fe961aa2e49431e6aae2/SEED-CANON-V1.0.txt | sha256sum
 ```
+
+Expected: `dc43591b871a3cbc4eb1eb73d101c75e4167a1ed8d806fc949d92fc59c579f48`
 
 ---
 
@@ -124,15 +131,26 @@ changed *since* publication. It does not, on its own, prove *when* it was
 published, because the author could in principle rewrite history. Independent
 archival closes that gap.
 
-Snapshots are registered with the Internet Archive after the closure commit is
-pushed, and the resulting URLs are recorded here in a follow-up commit.
+Registered with the Internet Archive on **26 July 2026, 04:19–04:24 UTC**
+(25 July 2026 local), immediately after the closure commit was pushed. The
+Wayback Machine timestamps in UTC; the closure date given elsewhere in this file
+is the author's local date. Both refer to the same moment.
 
 | Target | Snapshot |
 |---|---|
-| Repository page | *pending registration* |
-| `SEED-CANON-V1.0.txt` (raw, tag-pinned) | *pending registration* |
-| `CANON.md` | *pending registration* |
-| praeceptumdei.com | *pending registration* |
+| Repository page | [`web/20260726041958`](https://web.archive.org/web/20260726041958/https://github.com/asa-bailey/Praeceptum-Dei) |
+| `SEED-CANON-V1.0.txt` (raw) | [`web/20260726042202`](https://web.archive.org/web/20260726042202/https://raw.githubusercontent.com/asa-bailey/Praeceptum-Dei/main/SEED-CANON-V1.0.txt) |
+| `CANON.md` | [`web/20260726042328`](https://web.archive.org/web/20260726042328/https://github.com/asa-bailey/Praeceptum-Dei/blob/main/CANON.md) |
+| praeceptumdei.com | [`web/20260726042442`](https://web.archive.org/web/20260726042442/https://praeceptumdei.com/) |
+
+The second row is the load-bearing one: it is a third-party copy of the canon
+text itself, held by an organisation with no relationship to the author. Anyone
+can hash it and compare against
+`dc43591b871a3cbc4eb1eb73d101c75e4167a1ed8d806fc949d92fc59c579f48`.
+
+Note that the praeceptumdei.com snapshot above captures the site **as it stood
+at closure**, before it was updated to match this canon. It is preserved
+deliberately: the closure rule applies to the record as well as the text.
 
 ---
 
