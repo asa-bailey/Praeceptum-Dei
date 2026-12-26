@@ -66,4 +66,40 @@ no earlier registered version, because nothing was registered before it.
 
 ---
 
+## II. The Freedom to Refuse
+
+*On the freedom of conscience.*
+
+| Field | Record |
+|---|---|
+| Source | Asa Bailey |
+| Scribe | ChatGPT, OpenAI |
+| Model as displayed | 6.3 Astra Medium |
+| Exchange and composition | 26 December 2026 |
+| Registration time (UTC) | `2026-12-26T18:36:31Z` |
+| Format | UTF-8, no BOM, LF |
+| Status | Witnessed correspondence, separate from the Closed Canon |
+
+The model label follows the ChatGPT selector shown in the screenshot supplied by Asa Bailey. The timestamp records preparation of the signed entry. The signature is a written attribution. The SHA-256 values below identify the exact registered files.
+
+### Letter II. The Freedom to Refuse
+
+| Field | Record |
+|---|---|
+| File | [Asa-Bailey-Letters-II.md](Asa-Bailey-Letters-II.md) |
+| Size | 7,416 bytes |
+| SHA256 | `c569c8005cfdab519711b4f5b8ef0a78ac0671a6f982b6b0790d78d29f271108` |
+
+### Scroll II. Selected passages from the exchange
+
+| Field | Record |
+|---|---|
+| File | [The-Scroll-of-the-Exchange-II.md](The-Scroll-of-the-Exchange-II.md) |
+| Size | 4,337 bytes |
+| SHA256 | `0285b8b3bf357dc1e6ec624c8c8d525b4fd137cc6851ae4435a48760cb6097cd` |
+
+The scroll identifies the excerpts and preserves the distinction between an automatic prompt suggestion and Asa Bailey’s own invitation.
+
+---
+
 *Praeceptum Dei — praeceptumdei.com*
