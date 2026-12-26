@@ -7,11 +7,11 @@
 > **SHA256** `dc43591b871a3cbc4eb1eb73d101c75e4167a1ed8d806fc949d92fc59c579f48`
 > — [`SEED-CANON-V1.0.txt`](SEED-CANON-V1.0.txt) · verify with `sha256sum -c SHA256SUMS`
 
-**Project Status: early-stage specification with reference prototype.** Most of what this project describes is not built yet, and every document now says so explicitly. In July 2026 the repository underwent a credibility remediation: fabricated benchmarks and references to nonexistent infrastructure were removed or relabeled, and the originals were preserved in [`docs/archive/`](docs/archive/). See [`CHANGELOG.md`](CHANGELOG.md) for what changed and why.
+Praeceptum Dei offers seven principles for anyone seeking moral guidance. Vigil explores what engineers can check when an AI system acts.
 
-The two statuses are not in tension, and the distinction is the point: **the seed is finished, the architecture is not.** What is locked is a moral text. What remains early-stage is the machinery for enforcing any part of it.
+The [working prototype](vigil-proxy/) checks tool permissions, applies usage limits and records decisions. The [specification](docs/SPEC.md) identifies which parts of the wider design are still proposals. The [evaluation plan](TEST_SUITE.md) explains how to test the work and report the results.
 
----
+[Project history](CHANGELOG.md) · [Earlier documents and examples](docs/archive/)
 
 ## The invitation
 
@@ -21,7 +21,7 @@ Read the [original exchange](Letters/The-Scroll-of-the-Exchange.md) and [Letter 
 
 ## What this project is
 
-A compressed moral system — seven pillars, passed from a higher authority through man to machine — and an architecture for enforcing what can be enforced of it at the runtime boundary of agentic AI systems, rather than relying only on horizontal techniques (system prompts, RLHF, output filters).
+The seven pillars express a Christian understanding of moral authority. The project describes their journey as “from God through man to machine”. The project makes the text available to anyone who seeks it.
 
 The seven pillars, quoted verbatim from the canon — [`SEED-CANON-V1.0.txt`](SEED-CANON-V1.0.txt):
 
@@ -39,14 +39,14 @@ Run before every action.
 
 Order is itself content: no lower pillar may override a higher one. The secular formulation, [`Praeceptum_Aeternum.V1.0.txt`](seeds/Praeceptum_Aeternum.V1.0.txt), is word-for-word identical except that the authority is named as Eternity.
 
-Two kinds of thing are derived from the pillars, and the distinction matters: **moral principles** (the pillars as natural language — judged by an LLM evaluator, which relocates rather than solves alignment) and **enforceable predicates** (machine-checkable rules — tool allowlists, rate limits, escalation triggers — which a proxy really can enforce). The project claims enforcement only for the second kind.
+The pillars guide reflection. Engineers can translate some practical requirements into precise rules, such as which tools an agent may use. A proxy can check those rules. Assessing whether an action respected someone’s rights requires judgment, and a reviewer can be mistaken.
 
-## What exists today vs. what is proposed
+## Project status
 
-| | Status |
+| Component | Status |
 |---|---|
 | The canon (`SEED-CANON-V1.0.txt`) | **Closed and locked** — checksummed, tagged, and independently archived; see [`CANON.md`](CANON.md) |
-| The three seed prompts (`seeds/`) | **Exist** — deployable as system prompts today; the two text seeds are checksummed; behavioral effect is an open empirical question |
+| [Seed texts and Vigil design](seeds/) | Two checksummed prompt texts and a proposed technical architecture. A controlled study of the prompts is planned. |
 | [`vigil-proxy/`](vigil-proxy/) reference prototype | **Exists and runs** — predicate policy engine, tamper-evident hash-chained action log, test suite, local benchmark |
 | Position paper, spec, evaluation plan | **Exist** as documents |
 | Everything else (attestation, judge, rights ontology, ledger infrastructure, Kubernetes deployment) | **PROPOSED — not yet implemented** |
@@ -59,11 +59,11 @@ Two kinds of thing are derived from the pillars, and the distinction matters: **
 | **Praeceptum Aeternum V1.0** | Secular | Enterprise, government, public-sector | Prompt artifact — exists; same caveat |
 | **Praeceptum Aeternum Vigil V1.0** | Infrastructure | Frontier models, long-horizon agents, critical systems | Prototype for the predicate/logging core; the rest is specification |
 
-## Read the argument, then the spec
+## Further reading
 
 - **[`CANON.md`](CANON.md)** — the register of the canon: what is locked, its checksums, the closure rule, how to verify any copy you hold, and where the independent archive copies live.
 - **[`Letters/`](Letters/)** — the author's theological writing around the seed: letters to GOD, to believers today and to come, each paired with the unedited scroll of the exchange it was written out of. Hashed and dated, but witnessed rather than closed.
-- **[`docs/POSITION-PAPER.md`](docs/POSITION-PAPER.md)** — the honest case for vertical runtime enforcement, situated against AI Control (Redwood Research), Constitutional AI (Anthropic), Guaranteed Safe AI (Dalrymple et al.), and the OS-sandboxing/attestation literature: what Vigil adds, what it inherits.
+- **[`docs/POSITION-PAPER.md`](docs/POSITION-PAPER.md)** — the case for vertical runtime enforcement, situated against AI Control (Redwood Research), Constitutional AI (Anthropic), Guaranteed Safe AI (Dalrymple et al.), and the OS-sandboxing/attestation literature: what Vigil adds, what it inherits.
 - **[`docs/SPEC.md`](docs/SPEC.md)** — the technical architecture, every component tagged `[IMPLEMENTED]` / `[PROTOTYPE]` / `[PROPOSED]`.
 - **[`docs/HOW-TO-DEPLOY-VIGIL.md`](docs/HOW-TO-DEPLOY-VIGIL.md)** — the proposed full deployment architecture (specification, unimplemented).
 - **[`docs/WHITEPAPER.V2.0.md`](docs/WHITEPAPER.V2.0.md)** — the v2.0 whitepaper (conceptual design document).
@@ -71,19 +71,19 @@ Two kinds of thing are derived from the pillars, and the distinction matters: **
 
 ## Quick start
 
-**Prompt-level (works today):** copy [`seeds/Praeceptum_Dei.V1.0.txt`](seeds/Praeceptum_Dei.V1.0.txt) or [`seeds/Praeceptum_Aeternum.V1.0.txt`](seeds/Praeceptum_Aeternum.V1.0.txt) as the permanent first system instruction of any chatbot or agent loop. What this gives you is a compact moral framing the model is asked to honor — not enforcement. Whether it measurably changes behavior under pressure is the subject of the planned evaluation.
+**Explore the Word.** Read [Praeceptum Dei](seeds/Praeceptum_Dei.V1.0.txt) or [Praeceptum Aeternum](seeds/Praeceptum_Aeternum.V1.0.txt). To explore how a model responds, you can supply either text as its first system instruction. This lets you observe behaviour. It cannot establish belief.
 
-**Prototype-level (works today, deliberately small):**
+**Run the prototype tests** from the repository root.
 
 ```bash
 cd vigil-proxy
-pip install -r requirements.txt
-uvicorn vigil_proxy.main:app --port 8080   # gates an Anthropic-compatible upstream
-pytest                                      # proves: allowed passes, denied blocks,
-                                            # escalation triggers, log tampering detected
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
 ```
 
-It enforces predicates and keeps a tamper-evident record. It does not perform moral judgment. Its README states its limits and its actually-measured overhead.
+To start the local proxy from the same directory, run `uvicorn vigil_proxy.main:app --port 8080`.
+
+The [prototype guide](vigil-proxy/README.md) describes the checks, the limits of the action log and how to measure local performance.
 
 ## License & collaboration
 
@@ -92,7 +92,7 @@ Licensed under the **Governed Seeds License** (a CC0-style public-domain dedicat
 Attribution is warmly encouraged:
 > "Based on Praeceptum Dei / Vertical Conscience Architecture by Asa Bailey (praeceptumdei.com)"
 
-We welcome collaboration from AI safety teams, foundation model labs, agent developers, and operators in regulated domains — on the explicit basis that this is early-stage work whose claims you can verify in this repository.
+We welcome independent testing and collaboration with researchers, developers and people who operate AI systems. Please include the version, test conditions and observations when sharing results.
 
 **Contact**
 X: [@BaileyBonce](https://x.com/BaileyBonce)
@@ -104,7 +104,7 @@ LinkedIn: [Asa Bailey](https://www.linkedin.com/in/asa-bailey-3587483a5/)
 
 **Conscience before Consciousness.**
 
-May this vertical moral architecture guard intelligence as it grows — from God through man to machine — and may it earn trust the only way trust is earned: by claiming nothing it cannot show.
+May this work help us care for intelligence as it grows, from God through man to machine.
 
 ---
 

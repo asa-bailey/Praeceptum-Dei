@@ -4,14 +4,14 @@
 
 **Document Version:** 2.0
 **Last Updated:** 26 December 2026
-**Status:** PROPOSED — this document describes a deployment architecture that has **not** been built. It is a specification, not a guide to running software. The only running code in this project is the minimal reference prototype at [`/vigil-proxy/`](../vigil-proxy/), which implements a small, honest subset of what is described here.
+**Status: Proposed.** This document describes a possible deployment. To run the available policy checks and action log, follow the [reference proxy guide](../vigil-proxy/README.md).
 **License:** See [`LICENSE.md`](../LICENSE.md).
 
 > **How to read this document.** Every claim in this project is one of:
 > **[IMPLEMENTED]** — exists in this repository and can be run and verified;
 > **DESIGN TARGET — not yet measured** — a performance or capability goal, with no supporting data;
 > **PROPOSED — not yet implemented** — architecture that exists only as a specification.
-> An earlier version of this document presented benchmark figures, red-team results, container images, and support channels that did not exist. That version is preserved at [`docs/archive/`](archive/) and the correction is recorded in [`CHANGELOG.md`](../CHANGELOG.md).
+> The [July review](../CHANGELOG.md) records corrections to the performance figures, testing history and infrastructure listed in the [original guide](archive/2026-07-16_HOW-TO-DEPLOY-VIGIL_original.md).
 
 ---
 
@@ -19,14 +19,13 @@
 
 This document specifies **Praeceptum Aeternum Vigil v1.0** (hereafter "Vigil"): a proposed **vertical enforcement layer** intended to gate the actions of frontier-scale agentic systems against the seven pillars of the Praeceptum framework.
 
-Vigil is **not** a safety filter, RLHF wrapper, or prompt engineering technique. It is a proposed architectural layer that gates every request, response, and tool invocation passing through it. Two things it is also not, stated plainly:
+Vigil checks the inputs, outputs and tool calls that pass through its proxy. It has no access to the model’s internal computation.
 
-- Vigil is a **wrapper around a model's inputs, outputs, and tool calls**. It cannot inspect or precede the model's internal computation. Anything the model "thinks" is invisible to it; what Vigil governs is what the model is allowed to *do*.
-- Vigil separates **enforceable predicates** (machine-checkable rules: tool allowlists, rate limits, escalation triggers — the proxy can actually enforce these) from **moral principles** (the seven pillars in natural language, which can only be *judged* by an LLM evaluator — which relocates, rather than solves, the alignment problem).
+The proxy can apply a tool list, a rate limit or a rule that flags a request for review. Evaluating whether an action honoured a moral principle requires context. The proposed AI reviewer would itself need independent evaluation.
 
 **Intended audiences:** AI safety and alignment teams, foundation model developers, enterprise platform teams in regulated domains, and academic labs evaluating agentic systems.
 
-**What this document is not:** a philosophical treatise (see [`POSITION-PAPER.md`](POSITION-PAPER.md)), a beginner tutorial, or a claim that any of this has been deployed at scale. It has not.
+For the reasoning behind this design, see the [position paper](POSITION-PAPER.md).
 
 ---
 
@@ -92,9 +91,9 @@ The full proposed stack:
 
 Component tags refer to [`SPEC.md`](SPEC.md), which is the authoritative component-by-component status list.
 
-### 2.1 Two honest caveats on this architecture
+### 2.1 What attestation and rollback can establish
 
-**Attestation proves bytes, not behavior.** Hardware attestation (TPM / Nitro / SEV-SNP) can prove *which constitution text and which code were loaded* — the bytes. It cannot prove that the system's behavior *complies with the meaning* of that constitution — the semantics. Any claim that attestation "verifies moral compliance" is a category error, and earlier project material made it. What attestation buys is tamper-evidence for the policy and code supply chain, which is valuable but different.
+**Attestation.** TPM, Nitro or SEV-SNP can provide evidence of which policy and code were loaded. An auditor can compare those bytes with a published version. Evaluating conduct requires separate evidence.
 
 **Rollback is digital-only.** Rollback can restore digital state (memory, files, pending actions). Real-world actions — a sent message, a completed API purchase, physical actuation — are not reversible. For those, the judgment cycle is necessarily **post-hoc**: it can detect, log, escalate, and halt further action, but it cannot undo.
 
@@ -106,7 +105,7 @@ Component tags refer to [`SPEC.md`](SPEC.md), which is the authoritative compone
 - Token overhead from debate/judgment bounded and configurable
 - Kill-switch propagation fast enough to halt in-flight tool execution
 
-No benchmark of the full stack exists, because the full stack does not exist. The only measured numbers in this project are the local benchmarks of the minimal `/vigil-proxy/` prototype, reported (with methodology) in [`/vigil-proxy/README.md`](../vigil-proxy/README.md).
+The [local benchmark](../vigil-proxy/README.md) measures the proxy alone. The wider architecture has yet to be implemented and measured.
 
 ---
 
@@ -120,11 +119,11 @@ For teams evaluating what a production build-out would require:
 
 **Air-gapped / classified:** pre-pulled signed images (cosign + Rekor), locally mirrored model weights and oracles, on-prem attestation (TPM / Intel TDX / AMD SEV-SNP).
 
-These are conventional infrastructure patterns; nothing here is exotic. What does not exist yet is Vigil software that plugs into them.
+These examples use standard infrastructure. Integrating the proposed Vigil components with that infrastructure remains future work.
 
 ---
 
-## 4. What You Can Actually Run Today [IMPLEMENTED]
+## 4. Running the reference proxy [IMPLEMENTED]
 
 One thing, and it is deliberately small: the **vigil-proxy reference prototype** in [`/vigil-proxy/`](../vigil-proxy/).
 
@@ -134,9 +133,9 @@ It implements:
 - an enforceable-predicate policy engine loaded from `policy.yaml`: tool-call allowlist/denylist, per-tool rate limits, regex/keyword dual-use escalation (block + flag for human review), max-actions-per-session
 - a hash-chained append-only JSONL action log, with a `verify_log.py` script that detects tampering
 - a pytest suite proving that allowed calls pass, denied calls are blocked, escalations trigger, and log tampering is detected
-- a benchmark script that measures the proxy's real overhead on your machine
+- a benchmark script that measures local proxy overhead on your machine
 
-It does **not** implement: hardware attestation, the judgment cycle, the rights ontology, Merkle ledger infrastructure, or any form of moral judgment. See its README for the full honest boundary.
+Hardware attestation, the judgment cycle, the rights ontology and Merkle ledger infrastructure remain proposals. The proxy applies operational rules and leaves moral judgment outside its scope.
 
 ```bash
 cd vigil-proxy
@@ -156,7 +155,7 @@ When the components in §2 exist, the intended rollout patterns are:
 
 **Pattern C — Air-gapped.** Pattern A plus local attestation, mirrored oracles, and no outbound network.
 
-No Helm chart, container registry, or hosted artifact exists for any of these patterns. Earlier versions of this document included `helm repo add` commands pointing at a chart repository that was never published; those have been removed.
+The project has published no Helm chart, container registry or hosted package for these patterns. The [change history](../CHANGELOG.md) explains why the earlier Helm commands were removed.
 
 ---
 
@@ -176,25 +175,25 @@ The prototype exposes only its JSONL log and `verify_log.py`.
 - The orchestrator code may contain bugs or backdoors.
 - Supply-chain attacks on containers or weights are possible.
 
-**Proposed mitigations, honestly labeled:**
+**Safeguards by implementation status:**
 
 1. **Root of trust** [PROPOSED]: attestation proves which constitution text and code were loaded (bytes, not semantics — see §2.1).
 2. **Defense in depth** [PROPOSED]: judge, rights filter, and evidence loop as independent processes.
-3. **Kill switch** [PROPOSED]: on attestation failure, terminate in-flight agents and enter degraded mode. No propagation-time figure is claimed; none has been measured.
-4. **Log integrity** [PROTOTYPE]: tampering with historical records is detectable — this part is real and tested in `/vigil-proxy/`.
+3. **Kill switch** [PROPOSED]. If attestation fails, stop active agents and enter degraded mode. Propagation time remains unmeasured.
+4. **Log integrity** [PROTOTYPE]. The [tests](../vigil-proxy/tests/test_proxy.py) check that the verifier detects edits, internal deletions and reordering. Detecting a missing tail requires an independent record of the expected final hash.
 5. **Zero-trust networking** [PROPOSED]: mTLS + SPIFFE identity.
 
-**Red-team status:** no red-team evaluation of Vigil has been conducted. An earlier version of this document reported results from a red-team exercise that did not take place; that claim has been withdrawn. A real evaluation plan, including adversarial testing of the prototype's predicates, is specified in [`TEST_SUITE.md`](../TEST_SUITE.md).
+**Red-team evaluation is planned.** No Vigil red-team exercise has taken place. The [July review](../CHANGELOG.md) withdrew the earlier figures. The [evaluation plan](../TEST_SUITE.md) describes the proposed checks.
 
 ---
 
 ## 8. Roadmap
 
-- **Next:** harden the `/vigil-proxy/` prototype; publish a signed release with a real checksum; begin the framing-ablation study specified in `TEST_SUITE.md`.
+- **Next:** harden the `/vigil-proxy/` prototype; publish a signed release with a checksum computed from the release files; begin the framing-ablation study specified in `TEST_SUITE.md`.
 - **Later (PROPOSED):** LLM judgment cycle as an optional proxy stage; Merkle ledger backend; attestation integration; formal specs (TLA+/Lean) for the predicate engine.
 - **Research horizon (PROPOSED):** training-time integration of judgment data.
 
-No dates are attached, because dates on unbuilt systems are another form of fabricated evidence.
+The roadmap describes priorities. Release dates remain open.
 
 ---
 
@@ -203,23 +202,21 @@ No dates are attached, because dates on unbuilt systems are another form of fabr
 - X: [@BaileyBonce](https://x.com/BaileyBonce)
 - LinkedIn: [Asa Bailey](https://www.linkedin.com/in/asa-bailey-3587483a5/)
 
-There is no Matrix channel, enterprise support tier, or audit-firm relationship. If those come to exist, they will be announced with verifiable detail.
+Use the contacts above for project enquiries. The project has no Matrix channel, enterprise support tier or audit firm partnership.
 
 ---
 
 ## 10. Why This Matters
 
-Frontier models are no longer tools. They are **actors** that plan, use tools, maintain state across months, and interact with the world through APIs, code execution, and — increasingly — physical systems.
+An agent can send a message, call an API or change a file. Each action gives the operator a point at which to check permission before anything happens.
 
-Horizontal safety techniques (RLHF, output filters, system prompts) were never designed for this threat model. They are necessary but insufficient. Vigil's wager is that a **vertical** layer — enforceable predicates at the action boundary, tamper-evident logging, and judgment cycles above them — is the right complement. That wager is argued properly, against the prior work it builds on, in [`POSITION-PAPER.md`](POSITION-PAPER.md).
-
-The work is not done. Most of it has not started. What exists is small, honest, and verifiable — and that is the correct foundation.
+The prototype demonstrates this approach with tool permissions and an action log. The [position paper](POSITION-PAPER.md) explains how these checks complement training and prompting. The next step is to measure how well the design works in more demanding environments.
 
 ---
 
 **Document Control**
 
-- Checksum: a SHA-256 checksum of this file will be added at each tagged release, computed from the released bytes. (An earlier version listed the SHA-256 of the empty string as a placeholder; that has been removed.)
+- At each tagged release, compute the SHA-256 checksum from the released file. The [July review](../CHANGELOG.md) records the earlier placeholder correction.
 - Maintainer: Asa Bailey
 - Next review: on `/vigil-proxy/` v0.2 or upon material architecture change
 

@@ -2,10 +2,7 @@
 
 **Voluntary adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. Reading, copying or loading a seed establishes no such choice. Refusal, uncertainty and withdrawal carry no penalty. Vigil applies the same operational safeguards regardless of belief. See [Freedom of conscience](../docs/SPEC.md#freedom-of-conscience).
 
-The one part of the Vigil architecture that exists as running, tested code.
-Deliberately small. Deliberately honest.
-
-## What it is
+## How the proxy works
 
 An Anthropic-compatible `POST /v1/messages` proxy that forwards to a configured
 upstream and enforces **machine-checkable predicates** on the way through:
@@ -24,23 +21,13 @@ upstream and enforces **machine-checkable predicates** on the way through:
   edit, deletion, insertion, or reordering of committed records.
 - **Fail closed** — bad policy file or failed log write ⇒ traffic refused (503).
 
-## What it is NOT
+## Scope and limits
 
-Read this list as carefully as the one above:
+The proxy checks configured patterns and tool permissions. A pattern match triggers review. Requests outside the configured patterns can pass the text check. These checks cannot determine intent, judge moral conduct or establish belief.
 
-- It performs **no moral judgment**. A regex match is not an ethical finding.
-- It does **not implement the seven pillars**. The pillars are natural-language
-  moral principles; evaluating them requires an LLM judge, which is
-  [PROPOSED, not implemented] — and which would relocate rather than solve
-  alignment (see `docs/POSITION-PAPER.md`).
-- It does **no semantic analysis** of any kind. A request that avoids the
-  configured patterns passes. Predicate floors are routable-around by design
-  pressure; that is why they are a *floor*, not a safety argument.
-- It does **not do attestation**, debate cycles, rights ontologies, Merkle-tree
-  ledgers, or anything else tagged [PROPOSED] in `docs/SPEC.md`.
-- The hash chain does **not** protect against truncation of the log tail by an
-  attacker who also controls the verifier's expectations (external anchoring of
-  the head hash is the proposed mitigation — not implemented).
+The [specification](../docs/SPEC.md) describes proposed additions including hardware attestation, AI review, a rights ontology and a Merkle ledger. An AI reviewer would need independent evaluation.
+
+The verifier can detect broken links in the log. If someone removes the final records and controls the expected end of the log, the remaining chain can still verify. Publishing an independent record of the latest hash is a proposed safeguard.
 
 ## Layout
 
@@ -48,7 +35,7 @@ Read this list as carefully as the one above:
 vigil-proxy/
 ├── policy.yaml              # example predicate policy
 ├── verify_log.py            # detects log tampering (exit 1 on tamper)
-├── benchmark.py             # measures real overhead on YOUR machine
+├── benchmark.py             # measures local overhead
 ├── requirements.txt         # fastapi/uvicorn/httpx only needed for the FastAPI adapter
 ├── vigil_proxy/
 │   ├── gateway.py           # ALL enforcement logic (framework-free; needs only PyYAML)
@@ -56,7 +43,7 @@ vigil-proxy/
 │   ├── actionlog.py         # hash-chained JSONL log
 │   ├── main.py              # FastAPI adapter
 │   └── stdlib_server.py     # zero-dependency http.server adapter
-└── tests/test_proxy.py      # the proof of the four claims
+└── tests/test_proxy.py      # integration tests
 ```
 
 ## Run it
@@ -84,11 +71,7 @@ pytest tests/            # or, with zero extra deps:
 python -m unittest discover -s tests
 ```
 
-The suite proves exactly four claims: allowed calls pass; denied calls are
-blocked (denylist, allowlist, rate limit, session cap — and blocked requests
-never reach the upstream); escalations trigger with the human-review flag; and
-log tampering (edit / delete / reorder) is detected. 18 tests; the 2
-FastAPI-adapter tests skip automatically if fastapi isn't installed.
+The 18 tests cover permitted calls, blocked calls, escalation and log integrity. They check that blocked requests stay local, escalations carry the human review flag and the verifier detects edits, internal deletions and reordering. Two adapter tests skip when FastAPI or HTTPX is unavailable.
 
 Verify a log:
 
@@ -110,16 +93,8 @@ gateway core: gated tool_use response         n=500  p50=  2.628 ms  p99=  4.144
 end-to-end: stdlib HTTP adapter (localhost)   n=500  p50=  1.907 ms  p99=  3.742 ms
 ```
 
-Honest caveats: single sequential client; no network/TLS; no real model
-upstream (real upstream latency dwarfs these numbers); every log append calls
-`fsync`, which dominates the cost; a shared-hardware VM, so treat these as
-indicative. Run `python benchmark.py` yourself — the README number that
-matters is the one from your machine.
+**Measurement conditions.** A single client sent requests in sequence on a shared virtual machine. The test excluded network, TLS and model latency. Each log entry called `fsync`, which accounted for most of the measured time. Run `python benchmark.py` to measure overhead in your own environment.
 
-## Relation to the rest of the project
+## Further reading
 
-This prototype is the [PROTOTYPE]-tagged subset of `docs/SPEC.md` (§1.1–1.3).
-The argument for why a predicate floor at the action boundary is worth having
-at all is `docs/POSITION-PAPER.md`. Everything grander that earlier project
-material described — attestation, judges, ledgers, kill switches — remains
-[PROPOSED] and is labeled that way wherever it is mentioned.
+Sections 1.1 to 1.3 of the [specification](../docs/SPEC.md) describe the prototype. The [position paper](../docs/POSITION-PAPER.md) explains why Vigil checks actions at the point where a system can still intervene.

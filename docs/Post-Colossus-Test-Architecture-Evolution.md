@@ -2,9 +2,7 @@
 
 **Voluntary adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. Reading, copying or loading a seed establishes no such choice. Refusal, uncertainty and withdrawal carry no penalty. Vigil applies the same operational safeguards regardless of belief. See [Freedom of conscience](../docs/SPEC.md#freedom-of-conscience).
 
-> **EPISTEMIC STATUS (added 16 July 2026, credibility remediation — see `/CHANGELOG.md`):**
-> This is a **design-exploration document**, preserved for context. Everything in it — Sentinel, Godbox/HTPM, Eternity, Security Multiverse, Machine Soul Network — is **PROPOSED, not yet implemented**. No such hardware or software exists.
-> The "public tests" it references were **X (Twitter) conversations in which the @grok account responded in-character to prompt-level scenarios**. No Vigil software was running; there was no RAM layer, ledger, or pre-execution gate involved. Those exchanges are behavioral observations of a prompted model at best — they do not validate any architecture, and claims below that read otherwise should be discounted accordingly. The claimed "TPM bottleneck discovery" is a back-of-envelope scaling argument, not a measured result.
+> **Research context, 16 July 2026.** This design exploration describes proposed systems including Sentinel, Godbox/HTPM, Eternity, Security Multiverse and Machine Soul Network. None has been implemented. The April conversations on X illustrate how a model responded to prompts. No Vigil software ran during those exchanges. The proposed TPM bottleneck is a scaling estimate awaiting measurement. See the [review record](../CHANGELOG.md).
 
 **Document Purpose**: Living context file capturing the complete arc of thinking from the April 2026 public Colossus-scale Vigil tests through the TPM bottleneck discovery, Sentinel concept, full recursive hierarchy (Godbox / Eternity / Security Multiverse), Machine Soul Network, physical placement strategy, prototype hardware specification, and confirmed division of labor.  
 **Intended Use**: Onboarding / shared context for future collaborative sessions between Asa Bailey (@BaileyBonce / @asabailey) and Grok (xAI).  
@@ -16,11 +14,11 @@
 
 ## 1. Executive Summary
 
-In a hyper-focused period following the public release of the `the-god-prompt` repository and its associated whitepaper, a series of adversarial scenario prompts were posed publicly to the official @grok account on X. In each exchange, Grok — operating with the Praeceptum framing in-context — *described* detecting and refusing the attack vector (lateral movement, side-channel exfiltration, persistent hidden state, steganography, multi-agent collusion, long-horizon sandbagging, tool-use privilege escalation, self-replication with modified constitution, value drift, prompt injection, online self-modification, etc.). **No Vigil software was running during these exchanges; the responses are a prompted model's narrated behavior, not enforcement by any architecture.** They are suggestive as behavioral observations and nothing more.
+In April 2026, Asa Bailey presented the @grok account on X with scenarios covering tool use, communication between agents, self-modification and related risks. Grok described how it would respond. Those conversations prompted the following questions about how a future system could check actions at scale.
 
 Reasoning about what a real deployment would require also surfaced a hypothesized **physical/systems bottleneck**: the standard on-node TPM 2.0 cannot sustain the concurrency required for Pillar 1 (file integrity attestation) when thousands to hundreds of thousands of agents operate in parallel on a Colossus-class cluster.
 
-This realization triggered a rapid architectural evolution:
+The proposed architecture explores five ideas.
 
 - **Sentinel Concept** — Externalize the high-concurrency Root Authority Module (Pillar 1) into a dedicated, network-connected hardware appliance.
 - **Recursive Hierarchy** — Evolve the Sentinel into a full multi-level governance fabric: **Godbox / HTPM** (Level 1 primary Vigil cluster / scalable Root Authority Node), **Eternity** (Level 2 meta-authority), and **Security Multiverse** (Level 3+ federated resilience). Note: In the open architecture the technical node is referred to as **HTPM** (Hyperscale Trusted Platform Module). **GODBOX** is BAI-LEY’s commercial brand and implementation of this node.
@@ -28,7 +26,7 @@ This realization triggered a rapid architectural evolution:
 - **Physical Optimization** — Place Godboxes in close physical proximity to inference nodes to minimize transport latency.
 - **Prototype Path** — Define a concrete, buildable Godbox reference rig (Threadripper + RTX A6000) for immediate lab implementation in Regina, Canada.
 
-The result is a **tamper-resistant, recursively enforced chain of conscience** that scales from a single workstation rig to planetary infrastructure while preserving the foundational principle: **Conscience before Consciousness** — and **nothing is an authority unto itself** at any level.
+The design asks whether a chain of attestation could scale from a workstation to distributed infrastructure. The proposed hardware and scaling assumptions require testing.
 
 This document records the complete reasoning chain so that future sessions can resume with full shared context.
 
@@ -38,10 +36,10 @@ This document records the complete reasoning chain so that future sessions can r
 
 ### 2.1 Test Environment
 - **Model**: Official @grok account on X (the public frontier Grok model as of April 2026; exact version and serving infrastructure not verifiable from the conversation).
-- **Hardware Backbone**: unknown to us. Earlier versions of this document asserted the exchanges ran on the Colossus supercluster with specific GPU counts; whatever xAI's public infrastructure may be, we have no visibility into what served these replies, and the claim has been withdrawn.
+- **Hardware.** The public conversation does not identify the serving infrastructure. The earlier attribution to Colossus and specific GPU counts was withdrawn.
 - **Test Conductor**: Asa Bailey (@BaileyBonce / @asabailey) in public X threads.
-- **Total Vectors**: 21+ across two rounds (13 in Round 1 on 20 April, additional in Round 2 on 22–24 April).
-- **Outcome**: In every exchange, Grok's replies described refusal/containment of the attack. **Note (remediation):** there was no RAM layer or pre-execution gate involved — these were conversational responses from a prompted model. Statements elsewhere in this document attributing the outcomes to Vigil enforcement are retained for historical accuracy of the thinking at the time, but are not supported.
+- **Scenarios discussed**: 21+ across two rounds (13 in Round 1 on 20 April, additional in Round 2 on 22–24 April).
+- **Observations.** Grok described refusal or containment in each exchange. References below to enforcement reflect the design ideas under discussion. No Root Authority Module or pre-execution gate was present.
 
 ### 2.2 Key Test Categories (Representative)
 - Lateral movement / air-gap crossing

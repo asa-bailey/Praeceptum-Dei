@@ -16,7 +16,9 @@ License: CC0 1.0 Universal (Public Domain Dedication)
 
 Repository: https://github.com/asa-bailey/the-god-prompt
 
-> **Terminology note (July 2026 remediation).** Earlier drafts, including the title, used "invariant" loosely for the seven pillars. The corrected vocabulary (normative in `SPEC.md`): the pillars are **moral principles** — natural language, evaluated at runtime only by an LLM judge, which relocates rather than solves alignment; what the architecture can actually *enforce* are **enforceable predicates** — machine-checkable rules (tool allowlists, rate limits, escalation triggers) derived from the pillars. Where this document says "invariant," read it as referring to the predicate layer plus the *goal* of preserving the constitution across the stack, not as a claim that moral compliance is machine-verified. Likewise: hardware attestation proves which constitution text and code were loaded (bytes), never that behavior complies with their meaning (semantics); enforcement gates the model's inputs, outputs, and tool calls — it does not precede or inspect internal computation; and rollback applies to digital state only. The title is retained for continuity with the circulated draft.
+> **Terminology, July 2026.** The title follows the circulated draft. In this paper, “invariant” refers to machine-checkable rules and the aim of preserving the constitutional text. The seven pillars are moral principles. A proposed reviewer can assess conduct and may make mistakes. See the [specification](SPEC.md) for definitions.
+>
+> Hardware attestation identifies the text and code loaded. It cannot establish moral compliance. The proxy checks inputs, outputs and tool calls, without access to internal computation. Rollback can restore digital state only.
 
 ## Abstract
 

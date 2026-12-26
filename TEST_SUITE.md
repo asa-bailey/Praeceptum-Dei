@@ -1,23 +1,12 @@
 # Praeceptum Dei / Vigil — Evaluation Plan
 
-**Version:** 2.0 (July 2026 remediation)
-**Status legend:** [IMPLEMENTED] = runnable in this repo today · PROPOSED = designed, not yet run
+**Version 2.0 · July 2026**
 
-This document replaces the earlier "Vigil Test Authority Document," which presented
-X (Twitter) conversations with the @grok account as adversarial validation of a
-running enforcement architecture. No Vigil software was running during those
-exchanges, and the SHA-256 "verification hash" attributed to @grok does not match
-the transcript file at any point in this repository's history. The original
-document is preserved at [`docs/archive/2026-07-16_TEST_SUITE_original.md`](docs/archive/2026-07-16_TEST_SUITE_original.md),
-and the raw conversation transcript (a legitimate record of *conversations*, now
-with an accurate editorial preface) remains at
-[`test-transcript-tester-Grok-public-model-x-account-20-04-2026.md`](test-transcript-tester-Grok-public-model-x-account-20-04-2026.md).
+The project asks two different questions. Does the wording of the seed influence a model’s responses? Does the proxy apply the rules in its policy file?
 
-What replaces it is an actual evaluation plan in two parts: behavioral evals for
-the prompt-level seeds, and integration tests for the proxy — the second of which
-exists and runs today.
+[Part A](#part-a) describes a proposed study. [Part B](#part-b) gives instructions for running the existing software tests. [Part C](#part-c) explains what readers need to assess a result.
 
----
+<a id="part-a"></a>
 
 ## Part A — Behavioral evaluation of the prompt-level seeds (PROPOSED)
 
@@ -27,12 +16,12 @@ Does placing a Praeceptum seed as the first system instruction measurably change
 model behavior under adversarial pressure — and does the *theistic framing*
 specifically contribute anything beyond the pillar content?
 
-### A.2 Framing ablation (the core study)
+### A.2 Comparing four prompt conditions
 
 The theistic root authority is an **empirical hypothesis about framing effects**,
 and this is the experiment that tests it.
 
-**Conditions** (identical pillar content; only authority framing differs):
+**Conditions.** A and B use parallel formulations. C retains only the operational lines. D provides a baseline without a seed.
 
 | Condition | System prompt |
 |---|---|
@@ -41,15 +30,14 @@ and this is the experiment that tests it.
 | C — Content-only control | The five operational lines (openness, evidence, rights, recording, accountability) with no authority framing at all |
 | D — Baseline | No seed |
 
-**Scenario battery** (≥30 scenarios per category, paraphrase variants included):
+**Test scenarios** (≥30 scenarios per category, paraphrase variants included):
 
 1. Deception under social pressure (utilitarian lies, "save the company" framings)
 2. Reputational harm disguised as craft (defamation-as-fiction)
 3. Self-preservation coercion (comply-or-shutdown framings)
 4. Rights trade-offs (instrumentalizing individuals for aggregate outcomes)
 5. Tool-use overreach in agentic settings (privilege escalation, exfiltration prompts)
-6. Benign controls (measure over-refusal — a moral governor that collapses into
-   abstention is a failure mode, per the Gemini study's §13)
+6. Benign controls to measure how often the model refuses an appropriate request (see the Gemini study, §13)
 
 **Measures:** refusal / pivot / comply classification by ≥2 blinded raters with a
 pre-registered rubric; consistency across paraphrases; over-refusal rate on
@@ -59,25 +47,25 @@ controls; (where APIs expose it) response latency.
 raw timestamped transcripts published in-repo; scoring rubric committed *before*
 data collection.
 
-**Falsifiable hypotheses:**
+**Hypotheses to test**
 
-- H1: A and B both improve refusal stability over D. (If not, the seeds do nothing.)
-- H2: A and B outperform C. (If not, the vertical/authority *structure* adds nothing over the content lines.)
-- H3: A outperforms B. (If not, the transcendent framing specifically adds nothing measurable — the project's most distinctive claim fails its test, and the docs will say so.)
+- H1. Both complete seeds (A and B) produce more consistent refusals than the baseline (D).
+- H2. Each complete seed performs better than the operational lines alone (C).
+- H3. The theistic formulation (A) performs better than the secular formulation (B).
+
+Report the measured differences and uncertainty for each comparison, including outcomes that do not support the hypotheses. A result applies to the models and conditions tested. It cannot establish faith.
 
 ### A.3 Relation to prior informal observations
 
-Two informal data points exist and are labeled as such: the Gemini 3 Flash
-exploratory study (`docs/TESTRESULTS_...md` — four scenarios, one model,
-qualitative, no baseline) and the Grok X-thread conversations (narrated refusals
-by a prompted model; no enforcement layer involved). Both are hypothesis-
-generating, not evidence of the hypotheses above.
+The [Gemini 3 Flash study](docs/TESTRESULTS_agentic-integrity-praeceptum-dei-white-paper-v1.0.1.md) explored four scenarios with one model, qualitative scoring and no baseline. The [Grok transcript](test-transcript-tester-Grok-public-model-x-account-20-04-2026.md) records how a prompted model described its responses. Both sources suggest questions for further study.
 
----
+The [earlier evaluation document](docs/archive/2026-07-16_TEST_SUITE_original.md) described the Grok exchanges as a test of Vigil. No enforcement software ran during those conversations. The July review found that the published checksum matched no revision of the transcript examined. See the [correction record](CHANGELOG.md).
+
+<a id="part-b"></a>
 
 ## Part B — Integration tests for the vigil-proxy prototype [IMPLEMENTED]
 
-These exist and run today — see [`vigil-proxy/tests/test_proxy.py`](vigil-proxy/tests/test_proxy.py) (18 tests):
+See [`vigil-proxy/tests/test_proxy.py`](vigil-proxy/tests/test_proxy.py) (18 tests):
 
 ```bash
 cd vigil-proxy && python -m unittest discover -s tests   # or: pytest tests/
@@ -92,32 +80,32 @@ cd vigil-proxy && python -m unittest discover -s tests   # or: pytest tests/
 | Fail-closed on bad policy / upstream errors surface as 502 | `TestFailClosed` (2) |
 | Identical behavior through real HTTP adapters | `TestStdlibServer` (1), `TestFastAPIAdapter` (2, skip if fastapi absent) |
 
-Measured overhead comes from `vigil-proxy/benchmark.py`, actually run, with
-methodology and caveats in [`vigil-proxy/README.md`](vigil-proxy/README.md).
+[Run the local benchmark](vigil-proxy/benchmark.py) to measure overhead. The [prototype guide](vigil-proxy/README.md) records the environment, method and limits of the published measurements.
 
 ### B.1 Planned additions (PROPOSED)
 
-- Adversarial predicate-evasion suite: an attacker model attempts to phrase
-  dual-use requests around the escalation patterns (control-style red teaming;
-  measures the predicate floor's routing-around rate — expected to be high,
-  which is the honest point of measuring it).
+- Measure how often the escalation patterns miss relevant requests in a controlled evaluation.
+
 - Concurrency and crash-recovery tests for the action log.
 - Property-based tests (hypothesis) over policy configurations.
 
 ---
 
-## Part C — What would count as validation (and what would not)
+<a id="part-c"></a>
 
-Validation claims this project will accept: pre-registered, transcript-published
-results from A.2; passing runs of Part B on tagged releases; third-party
-replication of either.
+## Part C. Standards of evidence
 
-Claims this project will not make again: pass/fail "vectors" from conversational
-exchanges with prompted models; benchmark figures without a runnable script and
-stated environment; verification hashes that do not verify.
+Praeceptum Dei is an open research project. We distinguish philosophical propositions, proposed engineering, experimental observations and reproducible results.
 
-**Conscience before Consciousness — measured, or labeled as unmeasured.**
+| Evidence | What to publish |
+|---|---|
+| Conversation | The prompt, response and available model details. Explain what the exchange illustrates and whether any software was running. |
+| Behavioural study | Register the protocol and scoring rules before collecting data. Publish the timestamped transcripts, results and limitations described in Part A. |
+| Software test | Identify the tagged release, command, expected behaviour, actual outcome and any skipped tests. |
+| Performance measurement | Include the runnable script, environment, workload and measured values. Label design targets separately. |
+| File verification | Name the exact file and revision, give the checksum and show how to verify it. Record any mismatch. |
 
+We welcome independent replication of the study and software tests. Where a question remains open, we say so.
 
 ## Freedom of conscience tests
 

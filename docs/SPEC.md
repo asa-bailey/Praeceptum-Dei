@@ -1,6 +1,6 @@
 # Vigil — Technical Specification
 
-**Version:** 0.2 (July 2026 remediation)  
+**Version:** 0.2 (July 2026 revision)  
 **Interpretation clarified 26 December 2026**
 **Status legend — every component in this document carries exactly one tag:**
 
@@ -120,10 +120,10 @@ Only reviewed conduct signals may be reused in fine-tuning or distillation. Excl
 | Praeceptum Aeternum (secular) | `seeds/Praeceptum_Aeternum.V1.0.txt` | **[IMPLEMENTED]** as a prompt artifact, same caveat. |
 | Praeceptum Aeternum Vigil (infrastructure) | `seeds/Praeceptum_Aeternum_Vigil.V1.0.md` + this spec | **[PROTOTYPE]** for §1.1–1.3; **[PROPOSED]** for §1.4–1.8. |
 
-"[IMPLEMENTED] as a prompt artifact" is deliberately narrow: it means the file exists and can be deployed as a system prompt, nothing more. No claim is made that the prompt *enforces* anything — prompt-level pillars are moral principles under §0 vocabulary, and their effect is measured, not assumed.
+For a prompt, [IMPLEMENTED] means the text is available to use as a system instruction. The [evaluation plan](../TEST_SUITE.md) describes how to study its effects on behaviour. Supplying the text cannot enforce adherence.
 
 ---
 
-## 3. Measured numbers
+## 3. Performance evidence
 
-The only measured performance data in this project is the local benchmark of the prototype proxy, produced by `/vigil-proxy/benchmark.py` and reported with methodology in `/vigil-proxy/README.md`. Every other number in project documents is a DESIGN TARGET and is labeled as such. If you find an unlabeled number, that is a bug — please file an issue.
+The [benchmark script](../vigil-proxy/benchmark.py) measures the local overhead of the reference proxy. Its [method and results](../vigil-proxy/README.md) apply to that environment. Performance figures for the proposed stack are design targets awaiting measurement.

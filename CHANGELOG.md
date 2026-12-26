@@ -1,27 +1,16 @@
 # Changelog
 
-## 2026-07-16 — Credibility & Architecture Remediation
+## 26 December 2026 · Standards of evidence
 
-### Why
+The [evaluation plan](TEST_SUITE.md#part-c) now explains what to publish for conversations, studies, software tests, benchmarks and file verification. The project guides distinguish what readers can run from what remains under study. This editorial revision preserves the July findings and references. The [previous changelog](https://github.com/asa-bailey/Praeceptum-Dei/blob/e486a2f3bd429273a2019ff67f1880b9b5ea93e7/CHANGELOG.md) remains available in full.
 
-This project's target audience — alignment researchers, safety teams, regulated
-deployers — is precisely the audience most practiced at detecting unsupported
-claims. Fabricated evidence does not merely fail to persuade them; it
-disqualifies the work, including the parts that are sound. Prior to this
-remediation the repository contained benchmark figures that were never measured,
-red-team results from an exercise that never occurred, container images and Helm
-repositories that were never published, institutional relationships that did not
-exist, a placeholder checksum (the SHA-256 of the empty string) presented as
-document control, and a "verification hash" that does not match the file it
-claims to verify. Every one of those, if checked, collapses — and this audience
-checks. The philosophy (seven pillars, conscience before consciousness, vertical
-enforcement) deserved better than to be discredited by its packaging.
+## 16 July 2026 · Technical review and corrections
 
-The governing rule going forward: every claim is (a) implemented and verifiable
-in this repo, (b) labeled **DESIGN TARGET — not yet measured**, or (c) labeled
-**PROPOSED — not yet implemented**.
+The review checked performance figures, test records, deployment instructions and verification data against the available evidence. It also checked references to infrastructure and institutional relationships. The findings below explain what changed and where to find the earlier material.
 
-### Phase 1 — Fabricated evidence removed (commit `c995d70`)
+The review distinguished three categories. Implemented features can be checked in the repository. Design targets describe performance awaiting measurement. Proposals describe work awaiting implementation.
+
+### Phase 1. Corrections to technical claims (commit `c995d70`)
 
 - `docs/HOW-TO-DEPLOY-VIGIL.md` retitled **"Vigil v1.0 — Proposed Deployment
   Architecture (Specification, Unimplemented)"**. Removed or relabeled as design
@@ -34,9 +23,9 @@ in this repo, (b) labeled **DESIGN TARGET — not yet measured**, or (c) labeled
   the Matrix channel, the `vigil-judge-34b` model, "Big Four" audit
   relationships, and the `training/` directory.
 - Replaced the empty-string SHA-256 placeholder with a checksum-at-release note.
-- Archived (not deleted) the mock `vigil/` code — which returned hard-coded
-  pillar scores and a fake attestation hash — and the deploy configs, to
-  `docs/archive/`.
+- Archived the demonstration code and deployment configurations in
+  [the archive](docs/archive/). The code returned fixed pillar scores and a
+  placeholder hash without performing attestation.
 - Corrected `docs/Post-Colossus-Test-Architecture-Evolution.md` and
   `docs/TESTRESULTS_...md`: the Grok X-thread exchanges exercised no running
   enforcement layer; the "Vatican Ethics Committee / NVIDIA" distribution line
@@ -51,23 +40,20 @@ in this repo, (b) labeled **DESIGN TARGET — not yet measured**, or (c) labeled
   Vigil adds and what it inherits. No implementation claims.
 - Added `docs/SPEC.md`: every component tagged [IMPLEMENTED] / [PROTOTYPE] /
   [PROPOSED], with normative vocabulary.
-- `README.md` slimmed into an honest front door with a project-status line and
-  exists-vs-proposed tables; license reference corrected to the Governed Seeds
-  License actually in `LICENSE.md`.
+- Updated the README to show implementation status and link to the [Governed Seeds License](LICENSE.md).
 
 ### Phase 3 — Conceptual language corrected (commit `5e4d750`)
 
 - The seven pillars are no longer called "invariants." **Moral principles**
   (natural language, judged by an LLM evaluator — which relocates rather than
   solves alignment) are now distinguished everywhere from **enforceable
-  predicates** (machine-checkable rules the proxy can actually enforce).
+  predicates** (machine-checkable rules the proxy can enforce).
 - Attestation language corrected: hardware attestation proves which constitution
   text and code were loaded (bytes), not that behavior complies with their
   meaning (semantics).
 - "Executed before consciousness" reworded wherever it described the proxy: a
   wrapper gates actions (inputs, outputs, tool calls); it cannot precede or
-  inspect the model's internal computation. The slogan survives as an ordering
-  of constraints-before-action.
+  inspect the model's internal computation. The design places safeguards before external action.
 - Rollback claims constrained to digital state; irreversible real-world actions
   are handled post-hoc (detect, log, escalate, halt).
 - The theistic root authority reframed as an empirical hypothesis about framing
@@ -75,29 +61,22 @@ in this repo, (b) labeled **DESIGN TARGET — not yet measured**, or (c) labeled
 - Verbatim artifacts (Grok's open letter, the X transcript) preserved untouched,
   with editorial prefaces stating what they are and are not.
 
-### Phase 4 — A real reference implementation (commit `9cabb78`)
+### Phase 4 — Reference implementation (commit `9cabb78`)
 
 - Added `/vigil-proxy/`: Anthropic-compatible proxy enforcing predicate policy
   from `policy.yaml` (tool allow/denylist, per-tool rate limits, regex dual-use
   escalation with human-review flagging, session action caps), with a
-  hash-chained append-only action log, `verify_log.py` tamper detection, an
-  18-test suite (all passing), and a benchmark script that was actually run —
-  its real numbers, environment, and caveats are in `vigil-proxy/README.md`.
-- Its README states plainly what the prototype does NOT do: moral judgment,
-  alignment, semantics.
+  hash-chained append-only action log, `verify_log.py` tamper detection, a
+  suite of 18 tests that passed during the review, and a benchmark script. The [prototype guide](vigil-proxy/README.md) records the measured results, environment and limits.
+- Defined the scope of the proxy. It checks operational rules without evaluating meaning, faith or moral conduct.
 
 ### Phase 5 — Evaluation plan and this changelog
 
-- `TEST_SUITE.md` rewritten as a real evaluation plan: pre-registered framing
-  ablation for the seeds (transcendent vs. secular vs. content-only vs.
-  baseline), and integration tests for the proxy that exist and can be
-  referenced honestly. During this rewrite the claimed "SHA-256 provided by
-  @grok" was checked against the transcript file across the full git history:
-  **it does not match at any revision** and the "cryptographic verification"
-  claim has been withdrawn.
-- Original documents preserved in `docs/archive/` with an explanatory index.
+- Documented a proposed comparison of four prompt conditions and the existing proxy integration tests. The study calls for registration before data collection.
+- The July review compared the SHA-256 value attributed to @grok with every revision of the transcript then in Git. None matched. The earlier verification claim was withdrawn.
+- Preserved the original documents in the [archive](docs/archive/) with an index.
 
-### Not changed
+### Material preserved in July
 
 - The seven pillars, the three seed prompts, the project's voice and mission.
 - The whitepaper PDF (binary, as circulated) — the companion
