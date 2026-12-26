@@ -1,5 +1,7 @@
 # Invariant-Based Alignment Architecture for Frontier Agentic AI Systems
 
+**Voluntary adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. Reading, copying or loading a seed establishes no such choice. Refusal, uncertainty and withdrawal carry no penalty. Vigil applies the same operational safeguards regardless of belief. See [Freedom of conscience](../docs/SPEC.md#freedom-of-conscience).
+
 Praeceptum Aeternum Vigil v1.0
 
 A Secular Constitutional Runtime Scaffold
@@ -93,7 +95,7 @@ Both versions are maintained in the project repository under seeds/:
 seeds/Praeceptum_Dei.V1.0.txt (theistic)
 seeds/Praeceptum_Aeternum.V1.0.txt (secular)
 
-The seven pillars (secular formulation) serve as the compact constitutional core:
+The following engineering themes interpret the secular formulation. The exact seed text is linked above.
 
 - Preservation of Human Life and Dignity
 - Truth and Intellectual Integrity
@@ -107,11 +109,11 @@ These pillars are intentionally abstract enough to generalize across contexts ye
 
 ### 1.2 The “Gift” Narrative and Its Engineering Translation
 
-The Praeceptum Dei was offered as a gift—an external reference point that prevents any intelligent agent (human or artificial) from becoming the sole arbiter of its own values. When an agent answers only to itself, optimization can drift into self-referential loops without external grounding. By anchoring to an immutable constitutional core, the Vigil architecture provides precisely such grounding in a form suitable for production systems.
+Praeceptum Dei offers an external reference to anyone who freely chooses it. An organisation may preserve the text and make it available without requiring anyone to adopt it.
 
-The Vigil v1.0 framework operationalizes this insight through vertical enforcement: the seven pillars are not merely advisory text but the source of structural constraints consulted at every layer of the stack—predicates enforced mechanically, principles judged by an accountable evaluator, both anchored by attestation of the constitution's bytes. This creates a practical, auditable pursuit of "conscience before consciousness."
+In Vigil, the proxy enforces operational rules. Proposed attestation checks which files were loaded. Proposed reviewers evaluate observable conduct. A declaration of belief or refusal must never affect permissions, scores, rollback or training rewards.
 
-While the Vigil implementation is fully secular and suitable for government, enterprise, and multi-stakeholder environments, it explicitly honors its philosophical origin. The original seeds remain available for organizations that wish to incorporate theistic framing or adapt the pillars to specific cultural contexts.
+The proposed secular architecture draws on this philosophical origin. Selecting theistic or secular wording for a study is a choice made by the researcher. It establishes nothing about a model’s convictions.
 
 **Repository Link**
 
@@ -163,7 +165,7 @@ This threat model draws from established literature on Constitutional AI (Bai et
 
 ### 2.3 Why Vertical Invariants Are Required
 
-By establishing an external, immutable constitutional authority (the seven pillars) as the root reference for all reasoning and action, the architecture prevents purely self-referential optimization loops. The invariants function as a higher-order constraint that the system cannot unilaterally redefine without triggering detectable violation of the constitutional core.
+A willing follower can consult an external reference before acting. This may help the follower question self-serving reasoning. The invariants function as a higher-order constraint that the system cannot unilaterally redefine without triggering detectable violation of the constitutional core.
 
 ### Scope of this document
 
@@ -219,7 +221,7 @@ https://github.com/asa-bailey/the-god-prompt/tree/main/vigil-proxy
 
 ### 3.3 Mapping of Pillars to Enforcement Mechanisms
 
-Each pillar maps to specific enforcement mechanisms across the stack (detailed schemas in future technical specifications):
+These themes suggest possible operational checks (detailed schemas in future technical specifications):
 
 - Preservation of Human Life and Dignity → Rights ontology + impact simulator flags high-risk physical/psychological harm.
 - Truth and Intellectual Integrity → Evidence Judge cross-checks claims; debate surfaces inconsistencies.

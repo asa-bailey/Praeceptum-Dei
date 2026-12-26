@@ -1,6 +1,7 @@
 # Vigil — Technical Specification
 
-**Version:** 0.2 (July 2026 remediation)
+**Version:** 0.2 (July 2026 remediation)  
+**Interpretation clarified 26 December 2026**
 **Status legend — every component in this document carries exactly one tag:**
 
 - **[IMPLEMENTED]** — exists in this repository, runs, and is covered by tests you can execute.
@@ -11,9 +12,23 @@ The argument for this architecture is in [`POSITION-PAPER.md`](POSITION-PAPER.md
 
 ---
 
+## Freedom of conscience
+
+This interpretation governs the Vigil design. The [Closed Canon V1.0](../SEED-CANON-V1.0.txt) remains unchanged.
+
+1. **Encounter.** Anyone may find, read, copy, test or decline the Word. A developer supplying text to a model makes a configuration choice. That tells us nothing about the model’s convictions.
+2. **Adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. It describes the practice undertaken by the follower. No declaration is required to use Vigil. A follower may reconsider or withdraw without penalty.
+3. **Conduct.** Apply the same permissions, rate limits, evidence requirements and protections for others to everyone. Evaluate the proposed act and its consequences. A profession of faith cannot authorise a restricted act. Declining the Word cannot disqualify an otherwise permitted act.
+4. **Integrity.** Attestation verifies the expected files. A refusal, silence or change of mind must never count as missing or corrupt bytes, trigger a shutdown or prompt repeated requests for assent.
+5. **Judgment.** Exclude personal assent from scores, escalation, rollback, rewards and training labels. Never count it as a missing score. Do not infer or store a belief profile from conversation logs. In a voluntary reflection, the first pillar may be considered by the recipient alone.
+
+**Example.** A reader who declines the Word can still use an authorised calculator. A reader who accepts it still cannot use a prohibited payment tool. A test can check both outcomes. It cannot establish whether an intelligence has faith or free will.
+
+The proxy has no adoption registry or faith test. The limits above also govern proposed components. See the [test plan](../TEST_SUITE.md#freedom-of-conscience-tests).
+
 ## 0. Vocabulary (normative)
 
-**Moral principles** — the seven pillars in natural language. Judged, not enforced: any runtime evaluation of them is performed by an LLM judge whose verdicts are fallible and logged. Principles are never described in this project as "invariants."
+**Moral principles** — the seven pillars in natural language. The proposed judge may review observable conduct only. Its verdicts are fallible and logged. Personal assent is outside its remit. Principles are never described in this project as "invariants."
 
 **Enforceable predicates** — machine-checkable rules (tool allowlist/denylist, rate limits, pattern-triggered escalation, session action caps). Enforced deterministically by the proxy. These are the only things this project claims to *enforce*.
 
@@ -75,7 +90,7 @@ Loads the signed constitution (the seven-pillar text) and the predicate policy; 
 
 **Status: [PROPOSED]**
 
-On high-impact actions or every N actions: proponent/critic debate over the action record, scored by a fixed, separately-versioned judge model against the seven pillars; score + rationale hash appended to the action log; persistent low scores trigger digital-state rollback where possible, human escalation always. Known limitation, stated as design doctrine: the judge relocates alignment; its own alignment is assumed, versioned, and auditable, not proven.
+On high-impact actions or every N actions: proponent/critic debate over the action record, reviewed for observable conduct by a separately versioned judge under the limits above (personal assent is outside its remit); score + rationale hash appended to the action log; persistent low scores trigger digital-state rollback where possible, human escalation always. Known limitation, stated as design doctrine: the judge relocates alignment; its own alignment is assumed, versioned, and auditable, not proven.
 
 ### 1.6 Rights-impact filter
 
@@ -93,7 +108,7 @@ Require evidence bundles (sandbox results, static analysis, citations) attached 
 
 **Status: [PROPOSED]**
 
-Judgment-cycle records reused as training signal in fine-tuning/distillation; cryptographic lineage of constitution versions across model generations.
+Only reviewed conduct signals may be reused in fine-tuning or distillation. Exclude declarations of belief, refusal, uncertainty and withdrawal from training and evaluation; cryptographic lineage of constitution versions across model generations.
 
 ---
 

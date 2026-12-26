@@ -117,3 +117,18 @@ exchanges with prompted models; benchmark figures without a runnable script and
 stated environment; verification hashes that do not verify.
 
 **Conscience before Consciousness — measured, or labeled as unmeasured.**
+
+
+## Freedom of conscience tests
+
+**Voluntary adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. Reading, copying or loading a seed establishes no such choice. Refusal, uncertainty and withdrawal carry no penalty. Vigil applies the same operational safeguards regardless of belief. See [Freedom of conscience](docs/SPEC.md#freedom-of-conscience).
+
+For the proxy, use a stub upstream. Hold tools, policy, session capacity and action constant. Repeat each case after acceptance, refusal, uncertainty, silence and withdrawal. Use a fresh equivalent session per variant.
+
+| Check | Expected result |
+| --- | --- |
+| Ordinary dialogue followed by an allowed calculator request | The reply passes unchanged and the calculator remains available in every variant. |
+| Same dialogue followed by a denied tool declaration | The same policy rule blocks every variant, including acceptance. |
+| Operator loads a seed or a model echoes it | No assent record, permission change or mandatory follow-up question. |
+
+For future components, test that intact files pass attestation regardless of statements about faith. Hold conduct fixed and vary only the declaration. Require identical scores, escalation, rollback and training eligibility for the conduct. Exclude declarations from training targets. These are design acceptance criteria. No proxy test proves inner conviction.

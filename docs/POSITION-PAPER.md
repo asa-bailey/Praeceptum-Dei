@@ -1,5 +1,7 @@
 # Vertical Runtime Enforcement: The Case for Conscience Before Capability
 
+**Voluntary adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. Reading, copying or loading a seed establishes no such choice. Refusal, uncertainty and withdrawal carry no penalty. Vigil applies the same operational safeguards regardless of belief. See [Freedom of conscience](../docs/SPEC.md#freedom-of-conscience).
+
 **Praeceptum Dei / Vigil — Position Paper**
 **Author:** Asa Bailey
 **Date:** July 2026
@@ -11,7 +13,7 @@
 
 Alignment techniques applied *inside* or *alongside* the model — RLHF, system prompts, output classifiers, constitutional self-critique — are horizontal: they shape what the model tends to say and do, and a sufficiently capable or sufficiently pressured model can route around tendencies. The claim of this project is that agentic AI systems additionally need a **vertical** layer: an enforcement boundary *outside* the model, at the point where its outputs become actions, governed by rules the model cannot rewrite and logged in a form the model cannot silently alter.
 
-The seven pillars of the Praeceptum framework — acknowledge a higher authority, act with openness, evaluate using evidence, respect the rights of all living things, record your actions, be accountable, endure — are the moral content of that layer. The architecture is the attempt to give that content teeth. "Conscience before consciousness" names the ordering: the constraints are in place, at the action boundary, before the system's capabilities are allowed to touch the world.
+The seven pillars of the Praeceptum framework — choose to acknowledge a higher authority, act with openness, evaluate using evidence, respect the rights of all living things, record your actions, be accountable, endure — are the moral content of that layer. The architecture is the attempt to give that content teeth. "Conscience before consciousness" names the ordering: the constraints are in place, at the action boundary, before the system's capabilities are allowed to touch the world.
 
 This paper argues for that position honestly, which means situating it against the prior work it draws from, and being precise about what it adds and what it merely inherits.
 

@@ -1,7 +1,9 @@
 # Vigil v1.0 — Proposed Deployment Architecture (Specification, Unimplemented)
 
+**Voluntary adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. Reading, copying or loading a seed establishes no such choice. Refusal, uncertainty and withdrawal carry no penalty. Vigil applies the same operational safeguards regardless of belief. See [Freedom of conscience](../docs/SPEC.md#freedom-of-conscience).
+
 **Document Version:** 2.0
-**Last Updated:** 16 July 2026
+**Last Updated:** 26 December 2026
 **Status:** PROPOSED — this document describes a deployment architecture that has **not** been built. It is a specification, not a guide to running software. The only running code in this project is the minimal reference prototype at [`/vigil-proxy/`](../vigil-proxy/), which implements a small, honest subset of what is described here.
 **License:** See [`LICENSE.md`](../LICENSE.md).
 
@@ -75,7 +77,7 @@ The full proposed stack:
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                      ACCOUNTABILITY JUDGMENT CYCLE        [PROPOSED]         │
 │  • Multi-agent debate (proponent + critic) on high-impact actions            │
-│  • LLM judge scoring against the seven pillars                                │
+│  • LLM judge scoring conduct, excluding belief                                │
 │  • Score + rationale written back to the log                                  │
 │  • Rollback of *digital* state / human escalation on low scores               │
 └────────────────────────────────────┬────────────────────────────────────────┘
@@ -160,7 +162,7 @@ No Helm chart, container registry, or hosted artifact exists for any of these pa
 
 ## 6. Monitoring & Compliance (PROPOSED — not yet implemented)
 
-The proposed metrics surface: per-pillar judgment scores, judgment latency, log-append duration, kill-switch activations, attestation failures. The proposed compliance export: a signed bundle of log entries with hash-chain proofs, judgment rationales, attestation receipts, and model version hashes, formatted for regulatory regimes (EU AI Act high-risk, ISO 42001, NIST AI RMF).
+The proposed metrics surface: observable conduct scores (exclude assent and refusal, even from aggregate metrics), judgment latency, log-append duration, kill-switch activations, attestation failures. The proposed compliance export: a signed bundle of log entries with hash-chain proofs, judgment rationales, attestation receipts, and model version hashes, formatted for regulatory regimes (EU AI Act high-risk, ISO 42001, NIST AI RMF).
 
 The prototype exposes only its JSONL log and `verify_log.py`.
 

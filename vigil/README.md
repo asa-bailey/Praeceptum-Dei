@@ -1,5 +1,7 @@
 # Vigil — Status
 
+**Voluntary adoption.** “Run before every action” applies only after the recipient has freely chosen to follow the Word. Reading, copying or loading a seed establishes no such choice. Refusal, uncertainty and withdrawal carry no penalty. Vigil applies the same operational safeguards regardless of belief. See [Freedom of conscience](../docs/SPEC.md#freedom-of-conscience).
+
 **This directory previously contained a mock implementation presented as production-ready. It was not.** The code returned hard-coded pillar scores and a fabricated attestation hash, and the deployment configs referenced container images that were never built. All of it is preserved, unmodified, in [`/docs/archive/`](../docs/archive/) for anyone auditing the project's history.
 
 What replaces it:
