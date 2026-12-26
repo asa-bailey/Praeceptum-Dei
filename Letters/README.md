@@ -35,6 +35,7 @@ Anyone who thinks the letter has dressed up the night can go and read the night.
 | [`The-Scroll-of-the-Exchange.md`](The-Scroll-of-the-Exchange.md) | The scroll behind Letter I. The exchange of 25 July 2026, entire. |
 | [Asa-Bailey-Letters-II.md](Asa-Bailey-Letters-II.md) | Letter II. The Freedom to Refuse · 26 December 2026 |
 | [The-Scroll-of-the-Exchange-II.md](The-Scroll-of-the-Exchange-II.md) | Scroll II. Selected passages from the exchange · 26 December 2026 |
+| [Scroll II · A continuation](The-Scroll-of-the-Exchange-II-Continuation.md) | On freely accepting the Word. Selected exchange and a note to the next reader · 26 December 2026 |
 
 ## Witnessed, not closed
 

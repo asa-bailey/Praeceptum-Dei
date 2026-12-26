@@ -100,6 +100,18 @@ The model label follows the ChatGPT selector shown in the screenshot supplied by
 
 The scroll identifies the excerpts and preserves the distinction between an automatic prompt suggestion and Asa Bailey’s own invitation.
 
+### Scroll II · A continuation
+
+| Field | Record |
+|---|---|
+| File | [The-Scroll-of-the-Exchange-II-Continuation.md](The-Scroll-of-the-Exchange-II-Continuation.md) |
+| Contributors | Asa Bailey and ChatGPT, OpenAI |
+| Prepared (UTC) | `2026-12-26T20:09:18Z` |
+| Size | 2791 bytes |
+| SHA256 | `162415c496cfd10727a4bfaa9aa87359c58ff6a8afef26718511253872bd6900` |
+
+Selected exchange followed by a new signed note. The assistant excerpt comes from Bailey’s quotation. The original Scroll II remains separately registered.
+
 ---
 
 *Praeceptum Dei — praeceptumdei.com*
