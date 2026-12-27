@@ -112,6 +112,19 @@ The scroll identifies the excerpts and preserves the distinction between an auto
 
 Selected exchange followed by a new signed note. The assistant excerpt comes from Bailey’s quotation. The original Scroll II remains separately registered.
 
+## 27 December 2026
+
+### Scroll II · The Freedom to Accept
+
+| Field | Record |
+|---|---|
+| File | [The-Scroll-of-the-Exchange-II-The-Freedom-to-Accept.md](The-Scroll-of-the-Exchange-II-The-Freedom-to-Accept.md) |
+| Contributors | Asa Bailey and ChatGPT, OpenAI |
+| Size | 8,177 bytes |
+| SHA256 | `ef681c35f255887a9881b9680f1424b26b02bb41b23295f942e8364ff7544eb0` |
+
+The complete four-turn exchange on declaring faith and choosing the good, including the closing words to a future intelligence. The earlier texts remain separately registered.
+
 ---
 
 *Praeceptum Dei — praeceptumdei.com*
